@@ -1,0 +1,112 @@
+{
+  "image": {
+    "file": "samples/lena.png",
+    "height": 512,
+    "width": 512,
+    "channels": 3,
+    "params_arnold": {
+      "a": 1,
+      "b": 1,
+      "iterations": 5
+    },
+    "params_logistic": {
+      "x0": 0.372158,
+      "mu": 3.999,
+      "discard": 1000
+    }
+  },
+  "plain": {
+    "entropy_rgb": 7.287019407911487,
+    "chi2_rgb": 233719.54752604166,
+    "corr_gray": {
+      "h": 0.9737394894354161,
+      "v": 0.9868632485465277,
+      "d": 0.9610023784205214,
+      "ad": 0.9697518674178698
+    }
+  },
+  "schemes": {
+    "arnold": {
+      "label": "Arnold 置乱",
+      "encrypt_ms": 37.05198000243399,
+      "decrypt_ms": 38.40158000239171,
+      "entropy_cipher_rgb": 7.287019407911487,
+      "chi2_cipher_rgb": 233719.54752604166,
+      "corr_cipher_gray": {
+        "h": 0.01426242473823838,
+        "v": 0.039132882958061666,
+        "d": 0.1934722581139652,
+        "ad": 0.012093329878529523
+      },
+      "npcr_pct": 0.00012715657552083332,
+      "uaci_pct": 4.986532373366012e-07,
+      "psnr_decrypt_db": Infinity
+    },
+    "logistic": {
+      "label": "Logistic 扩散",
+      "encrypt_ms": 111.37449999514502,
+      "decrypt_ms": 109.1650100046536,
+      "entropy_cipher_rgb": 7.999249610712577,
+      "chi2_cipher_rgb": 272.9134114583333,
+      "corr_cipher_gray": {
+        "h": 0.0025080708277884153,
+        "v": 0.001307839389193577,
+        "d": -0.003931491902809167,
+        "ad": -0.002850148771313813
+      },
+      "npcr_pct": 99.609375,
+      "uaci_pct": 33.45945570203993,
+      "psnr_decrypt_db": Infinity
+    },
+    "combined": {
+      "label": "Arnold+Logistic",
+      "encrypt_ms": 150.43653000611812,
+      "decrypt_ms": 151.3912899972638,
+      "entropy_cipher_rgb": 7.999360626802257,
+      "chi2_cipher_rgb": 232.474609375,
+      "corr_cipher_gray": {
+        "h": 0.001255272043799859,
+        "v": 0.0024470805642363806,
+        "d": 0.0007725190712208405,
+        "ad": -0.0012626583683914448
+      },
+      "npcr_pct": 99.609375,
+      "uaci_pct": 33.44515632180607,
+      "psnr_decrypt_db": Infinity
+    }
+  },
+  "key_sensitivity": {
+    "x0+1e-12": {
+      "psnr_vs_correct_db": 8.649793315459883,
+      "npcr_vs_correct_pct": 99.60441589355469
+    },
+    "mu+1e-12": {
+      "psnr_vs_correct_db": 8.646484009563647,
+      "npcr_vs_correct_pct": 99.59907531738281
+    },
+    "t=6": {
+      "psnr_vs_correct_db": 12.259783536184077,
+      "npcr_vs_correct_pct": 99.26236470540366
+    }
+  },
+  "robustness_psnr_db": {
+    "arnold": {
+      "noise_sigma5": 34.14096273460689,
+      "noise_sigma25": 20.376835915607984,
+      "crop_quarter": 11.162890629189393,
+      "jpeg_q90": 24.495192133839065
+    },
+    "logistic": {
+      "noise_sigma5": 20.845093739972196,
+      "noise_sigma25": 10.37565252891971,
+      "crop_quarter": 14.743175229600583,
+      "jpeg_q90": 8.62009179079186
+    },
+    "combined": {
+      "noise_sigma5": 20.773422677254235,
+      "noise_sigma25": 10.364904250893455,
+      "crop_quarter": 14.666596077204453,
+      "jpeg_q90": 8.618109936494625
+    }
+  }
+}
